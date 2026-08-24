@@ -1,7 +1,9 @@
+/* Background Display */
 body {
     background-color: black;
 }
 
+/* Used for the Time Format Display called by Class */
 .format {
     background-color: white;
     margin: auto;
@@ -16,6 +18,7 @@ body {
     justify-content: center;
 }
 
+/* Sorting Label and display with Flex */
 #label {
     color: white;
     width: fit-content;
@@ -24,13 +27,14 @@ body {
     margin: auto;
 }
 
+/* Design for Time Period and teh display */
 #timePeriod {
     color: white;
     font-size: xx-large;
     font-weight: bolder;
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
 
-    /* Needed assistance with how to perfectly position the clock */
+    /* Needed help with how to perfectly position the clock */
     display: inline-block;
     text-align: center;
     width: 60px;
@@ -38,6 +42,7 @@ body {
     padding: 5px;
 }
 
+/* Displaying the Title */
 .title{
     font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
     text-decoration: underline;
@@ -55,6 +60,7 @@ body {
     display: inline-block;
 }
 
+/* Digits displayed using Flex and Positioned to fit the screen and in Rows */
 .digits {
     display: flex;
     gap: 10px;
@@ -77,6 +83,7 @@ body {
     align-items: center;
 }
 
+/* Relative Positioning for the 7-Segment Display to ensure the parts are all together */
 .seven-segment {
     position: relative;
     width: 100px;
@@ -86,14 +93,16 @@ body {
 .segment {
     position: absolute;
     background-color: red;
-    opacity: 0.1;
+    opacity: 0.1; /* Used for when the Segment is off and not showing the relevant digit */
     transition: opacity 0s;
 }
 
+/* Turns all specific segments on for the digits*/
 .segment.on {
     opacity: 1;
 }
 
+/* Each part of the 7-Segment Display in specific positions */
 .segment.a {
     top: 0;
     left: 20px;

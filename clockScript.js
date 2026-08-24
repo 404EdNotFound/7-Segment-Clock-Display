@@ -1,12 +1,10 @@
-// let hourText = document.getElementById("hour")
-// let minText = document.getElementById("min")
-// let secondText = document.getElementById("second")
-
+// Retrieves the contents used DOM and retriving HTML contents
 let timeFormat = document.getElementsByName("format")
 let DateFormat = document.getElementById("dateFormat")
 let currentFormat = "24"
 let timePeriod = ""
 
+// Dictionary for Storing letters and parts together
 const digits = {
     0: ["a", "b", "c", "d", "e", "f"],
     1: ["b", "c"],
@@ -20,6 +18,7 @@ const digits = {
     9: ["a", "b", "c", "d", "f", "g"]
   }
 
+// Dictionary with a Key for Specific Key
 const days = {
     0: "Sunday",
     1: "Monday",
@@ -43,12 +42,10 @@ timeFormat.forEach(radio => {
 // Used to helping with updating the time each time, needing assistance with this 
 function update() {
     let numberString = ""
-    const currentDate = new Date
+    const currentDate = new Date // Used for retriving the current date and its attrbiutes
     let hours = currentDate.getHours()
     let minutes = currentDate.getMinutes()
     let seconds = currentDate.getSeconds()
-
-    console.log(currentDate)
 
     let dayName = currentDate.getDay()
     let date = currentDate.getDate().toString().padStart(2, "0")
@@ -60,6 +57,7 @@ function update() {
         hours = (hours % 12) || 12 //Used to convert 24-hour into 12 hour format (0 is seen as a false value and rest are truth values)
     }
 
+    // controls the time period based on 12 / 24 hour format
     const period = document.getElementById("timePeriod")
     if (period) {
         period.textContent = currentFormat === "12" ? " " + timePeriod : ""
@@ -71,7 +69,7 @@ function update() {
 
     for (let i = 0; i < numberString.length; i++) {
         const digit = parseInt(numberString[i])
-        const supply = document.querySelector(`#digit-${i+1}`) // Shows all the 6 digits
+        const supply = document.querySelector(`#digit-${i+1}`) // Shows all the 6 digits through the loop
         const segments = supply.querySelectorAll(".segment") // Triggers all the relevant segmnts
 
         segments.forEach(segment => {
@@ -89,5 +87,5 @@ function update() {
     }
 }
 
-setInterval(update, 1000) //Used as a way to update time every second (required assistance with this)
-document.addEventListener("DOMContentLoaded", () => {update()})
+setInterval(update, 1) //Used as a way to update time every millieseconds for accuracy (required assistance with this)
+document.addEventListener("DOMContentLoaded", () => {update()}) // Updates all the content using DOM and retriving time in Real Time
