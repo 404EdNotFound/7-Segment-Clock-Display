@@ -1,11 +1,115 @@
 <!DOCTYPE html>
 <html lang="en">
+<!--Header Tag for Title and charset requierd for displaying the webpage!-->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title>7-Segment Display Clock</title>
+    <link rel="stylesheet" href="clockStyle.css"> <!-- Used for Linking CSS Files existing in the same directory--> 
 </head>
+
+<!-- Body Section for displaying the contents of the 7-Segment Display -->
 <body>
-    <a href="clock.html"></a>
+    <!-- Section for Title -->
+    <section id="label">
+        <div class="title">
+            <h1>Display Clock!!!</h1>
+        </div>
+
+        <!-- Section for Displaying Date -->
+        <div class="Date">
+            <p id="dateFormat">Current Date:</p>
+        </div>
+    </section>
+
+    <!-- Section for Displaying the digits -->
+    <section id="digits-display">
+
+        <!-- Section for Displaying Each digit seprated with Hours, Minutes and Seconds (total of 6 digits used) -->
+        <div class="digits">
+            <div class="hours">
+                <div class="seven-segment" id="digit-1">
+                    <div class="segment a"></div>
+                    <div class="segment b"></div>
+                    <div class="segment c"></div>
+                    <div class="segment d"></div>
+                    <div class="segment e"></div>
+                    <div class="segment f"></div>
+                    <div class="segment g"></div>
+                </div>
+        
+                <div class="seven-segment" id="digit-2">
+                    <div class="segment a"></div>
+                    <div class="segment b"></div>
+                    <div class="segment c"></div>
+                    <div class="segment d"></div>
+                    <div class="segment e"></div>
+                    <div class="segment f"></div>
+                    <div class="segment g"></div>
+                </div>
+            </div>
+        
+            <div class="colon">:</div>
+        
+            <div class="minutes">
+                <div class="seven-segment" id="digit-3">
+                    <div class="segment a"></div>
+                    <div class="segment b"></div>
+                    <div class="segment c"></div>
+                    <div class="segment d"></div>
+                    <div class="segment e"></div>
+                    <div class="segment f"></div>
+                    <div class="segment g"></div>
+                </div>
+        
+                <div class="seven-segment" id="digit-4">
+                    <div class="segment a"></div>
+                    <div class="segment b"></div>
+                    <div class="segment c"></div>
+                    <div class="segment d"></div>
+                    <div class="segment e"></div>
+                    <div class="segment f"></div>
+                    <div class="segment g"></div>
+                </div>
+            </div>
+        
+            <div class="colon">:</div>
+        
+            <div class="seconds">
+                <div class="seven-segment" id="digit-5">
+                    <div class="segment a"></div>
+                    <div class="segment b"></div>
+                    <div class="segment c"></div>
+                    <div class="segment d"></div>
+                    <div class="segment e"></div>
+                    <div class="segment f"></div>
+                    <div class="segment g"></div>
+                </div>
+        
+                <div class="seven-segment" id="digit-6">
+                    <div class="segment a"></div>
+                    <div class="segment b"></div>
+                    <div class="segment c"></div>
+                    <div class="segment d"></div>
+                    <div class="segment e"></div>
+                    <div class="segment f"></div>
+                    <div class="segment g"></div>
+                </div>
+            </div>
+
+            <span id="timePeriod"></span>
+        </div>
+    </section>
+   
+    <!-- Section for Time Formatting when the user chooses to switch from 12/24 hour format -->
+    <section id="formatting">
+        <div class="format">
+            <input type="radio" name="format" value="12"> 12-hour
+            <input type="radio" name="format" value="24" checked> 24-hour
+            </div>
+    </section>
+
+    <!-- Script Tag linked for JavaScript in the same directory -->
+    <script src="clockScript.js"></script>
 </body>
 </html>
